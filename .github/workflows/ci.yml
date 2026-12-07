@@ -1,0 +1,20 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y redis-tools
+      - run: pip install redis pytest
+      - name: Build with AddressSanitizer and UBSan
+        run: cmake -S . -B build -DSANITIZE=ON -DCMAKE_BUILD_TYPE=Debug && cmake --build build -j
+      - name: Unit tests
+        run: ./build/unit_tests
+      - name: Integration tests (official Redis client)
+        run: pytest -v tests/test_integration.py

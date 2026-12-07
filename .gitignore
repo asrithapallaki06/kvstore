@@ -1,0 +1,5 @@
+build/
+build-asan/
+*.aof
+__pycache__/
+.pytest_cache/

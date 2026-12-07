@@ -21,7 +21,8 @@ OK
 
 ## Why I built this
 
-I use Redis all the time without knowing what happens inside it. I wanted to find out
+I used Redis for caching during my internship at Fiserv last summer, and I wanted to understand what was actually happening inside it.
+I also used Redis all the time without knowing and I wanted to find out
 how a server handles thousands of connections without a thread per client, how a database
 avoids losing data when it crashes mid-write, and how close a from-scratch version can get to
 the real thing.
@@ -45,7 +46,8 @@ on the same machine (an 11-core Apple silicon MacBook, both running in Docker). 
 **Crash recovery:** after writing 100,000 keys and killing the server with `kill -9`, it
 restarts with every key in 61 ms.
 
-[One or two sentences on what you noticed, e.g. where kvstore loses to Redis and why.]
+What I noticed is that it beats Redis with batched commands because it uses all 11 cores 
+while Redis uses one, but its worst-case latency is higher.
 
 ## How it works
 

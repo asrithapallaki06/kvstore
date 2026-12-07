@@ -28,21 +28,22 @@ the real thing.
 
 ## Results
 
-Measured with `redis-benchmark`, the tool that ships with Redis, against real Redis [VERSION]
-on the same machine ([MACHINE]). Both use append-only persistence with an fsync every second.
+Measured with `redis-benchmark`, the tool that ships with Redis, against real Redis 7.0.15
+on the same machine (an 11-core Apple silicon MacBook, both running in Docker). Both use append-only persistence with an fsync every second.
 50 clients, 200,000 requests, random keys. `bench/run_bench.sh` reproduces this.
 
 | | kvstore | Redis | kvstore vs. Redis |
 | --- | ---: | ---: | ---: |
-| GET, ops/sec | [X] | [X] | [X]% |
-| SET, ops/sec | [X] | [X] | [X]% |
-| GET, ops/sec, 16 pipelined | [X] | [X] | [X]% |
-| SET, ops/sec, 16 pipelined | [X] | [X] | [X]% |
-| GET, p99 latency | [X] ms | [X] ms | |
-| SET, p99 latency | [X] ms | [X] ms | |
+| GET, ops/sec | 156,250 | 174,672 | 89% |
+| SET, ops/sec | 160,901 | 178,094 | 90% |
+| GET, ops/sec, 16 pipelined | 1,834,862 | 1,550,388 | 118% |
+| SET, ops/sec, 16 pipelined | 1,307,190 | 970,874 | 135% |
+| GET, p99 latency | 0.22 ms | 0.22 ms | |
+| SET, p99 latency | 0.24 ms | 0.19 ms | |
+| SET, p99 latency, 16 pipelined | 4.16 ms | 1.36 ms | |
 
 **Crash recovery:** after writing 100,000 keys and killing the server with `kill -9`, it
-restarts with every key in [X] ms.
+restarts with every key in 61 ms.
 
 [One or two sentences on what you noticed, e.g. where kvstore loses to Redis and why.]
 
